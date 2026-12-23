@@ -36,6 +36,7 @@ To stop it, run `removeTrigger`. The other settings are explained at the top of 
 - The sender, subject and first 600 characters of your unread spam go to Gemini. On the free tier, Google may use that to improve its products.
 - Gemini can get it wrong and mark a real email as read. Nothing gets moved or deleted, so it's still in Spam until Gmail clears it after about 30 days.
 - If spam stays unread for no reason, check **Executions** in Apps Script. API errors only show up there.
+- It can't handle more than about 8 *kept* emails per day. The script stores the ID of every spam thread it leaves unread for 35 days, so it doesn't judge it again. Apps Script allows 9 KB for that list, which is about 280 IDs, or 8 per day. Emails marked as read don't count. Above the limit, saving the list fails: clear spam still gets marked as read, but new kept emails are judged again on every run and could end up marked as read by chance.
 
 ## License
 
