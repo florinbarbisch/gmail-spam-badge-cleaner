@@ -1,14 +1,14 @@
 # Gmail Spam badge cleaner
 
-I'm an inbox zero guy, and unread emails raise my cortisol levels. That's not just true for normal emails but also for spam. Most of the emails in my Spam folder really are spam (thanks, Gmail, for catching them). But one or two unread ones, even without a red dot, still raise my cortisol.
+I'm an inbox zero guy, and unread emails raise my cortisol levels. That's not just true for normal emails but also for spam. Most of the emails in my Spam folder really are spam (thanks, Gmail, for catching them). But a "1" or "2" next to the spam label still raise my cortisol.
 
 So this Google Apps Script asks Gemini to classify them. If an email looks like spam, it gets marked as read. If it's most likely not spam, it stays unread so I can take a look.
 
 I hope this helps you drop your cortisol levels as well.
 
-## Let your Claude agent set it up
+## Let your Agent set it up
 
-Copy this into Claude Code with the Chrome extension connected:
+Copy this into your Agent with the Chrome extension connected:
 
 ```text
 Set up https://github.com/florinbarbisch/gmail-spam-badge-cleaner for my Gmail.
