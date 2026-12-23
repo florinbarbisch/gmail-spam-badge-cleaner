@@ -1,6 +1,6 @@
 # Gmail Spam badge cleaner
 
-I'm an inbox zero guy, and unread emails raise my cortisol levels. That's not just true for normal emails but also for spam. Most of the emails in my Spam folder really are spam (thanks, Gmail, for catching them). But a "1" or "2" next to the spam label still raise my cortisol.
+I'm an inbox zero guy, and unread emails raise my cortisol levels. That's not just true for normal emails but also for spam. Most of the emails in my Spam folder really are spam (thanks, Gmail, for catching them). But a "1" or "2" next to the spam label still raises my cortisol.
 
 So this Google Apps Script asks Gemini to classify them. If an email looks like spam, it gets marked as read. If it's most likely not spam, it stays unread so I can take a look.
 
@@ -36,7 +36,7 @@ To stop it, run `removeTrigger`. The other settings are explained at the top of 
 - The sender, subject and first 600 characters of your unread spam go to Gemini. On the free tier, Google may use that to improve its products.
 - Gemini can get it wrong and mark a real email as read. Nothing gets moved or deleted, so it's still in Spam until Gmail clears it after about 30 days.
 - If spam stays unread for no reason, check **Executions** in Apps Script. API errors only show up there.
-- It can't handle more than about 8 *kept* emails per day. The script stores the ID of every spam thread it leaves unread for 35 days, so it doesn't judge it again. Apps Script allows 9 KB for that list, which is about 280 IDs, or 8 per day. Emails marked as read don't count. Above the limit, saving the list fails: clear spam still gets marked as read, but new kept emails are judged again on every run and could end up marked as read by chance.
+- It can handle about 8 *possibly legitimate* spam emails per day. Clear spam doesn't count, because it gets marked as read and never checked again. The script stores the IDs of the emails it leaves unread for 35 days, and Apps Script allows 9 KB for that list (about 280 IDs). Ways around it, not implemented: forget IDs once the email is no longer unread in Spam, split the list over several properties, or use a Gmail label instead.
 
 ## License
 
